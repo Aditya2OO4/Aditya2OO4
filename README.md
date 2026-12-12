@@ -22,7 +22,7 @@
 
 - AI Engineer 
 - B.E. in Computer Science (2026)
-- Currently building a **real-time voice AI agent platform** and an **LLM observability + eval toolkit**
+- Check my built **LLM observability + eval toolkit** live on pypi.
 - Open to AI/ML and GenAI engineering roles
 
 <br/>
