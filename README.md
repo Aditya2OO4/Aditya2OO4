@@ -1,69 +1,143 @@
-<!-- Put this in a public repo named exactly like your username: Aditya2OO4/Aditya2OO4 -->
+# Hi, I'm Aditya Nalla
 
-<div align="center">
+I build real-time voice agents and tools for evaluating language models in Python. Lately I've been testing how much quality I lose when I shrink a model to run on a laptop.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=200&color=0:1a1b27,100:7aa2f7&text=Hi%2C%20I'm%20Aditya&fontColor=ffffff&fontSize=52&fontAlignY=38&desc=AI%20Engineer%20%C2%B7%20GenAI%20%C2%B7%20Real-time%20Voice&descAlignY=58&descSize=18" alt="Hi, I'm Aditya" />
+📍 Pune, India · Open to Backend, AI/ML and ML Infrastructure roles
 
-<a href="https://github.com/Aditya2OO4">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=7AA2F7&center=true&vCenter=true&width=600&lines=Building+real-time+voice+AI+agents;Shipping+LLM+%2F+RAG+pipelines;Working+on+multi-agent+systems;Making+LLM+apps+observable" alt="Typing intro" />
-</a>
+[LinkedIn](https://www.linkedin.com/in/aditya-nalla-393709256/) · [Email](mailto:naditya1412@gmail.com)
 
-<br/><br/>
+---
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-1a1b27?style=for-the-badge&logo=linkedin&logoColor=7aa2f7)](https://www.linkedin.com/in/aditya-nalla-393709256/)
-[![Portfolio](https://img.shields.io/badge/Portfolio-1a1b27?style=for-the-badge&logo=googlechrome&logoColor=7aa2f7)](https://PORTFOLIO_URL)
-[![Email](https://img.shields.io/badge/Email-1a1b27?style=for-the-badge&logo=gmail&logoColor=7aa2f7)](mailto:naditya1412@gmail.com)
+## What I've built
 
-</div>
+### [llmops-toolkit](https://github.com/Aditya2OO4/llmops-toolkit)
 
-<br/>
+An open-source Python package for monitoring and evaluating LLM-powered applications.
 
-## About me
+I built it to understand where requests slow down, which model calls cost the most and whether changes to prompts actually improve response quality.
 
-- AI Engineer 
-- B.E. in Computer Science (2026)
-- Check my built **LLM observability + eval toolkit** live on pypi.
-- Open to AI/ML and GenAI engineering roles
+- Request tracing across FastAPI, Celery and LLM calls
+- Token usage, latency and cost tracking
+- Response quality evaluation and regression detection
+- Automated quality checks in CI
 
-<br/>
+**Installation**
 
-## Tech stack
+    pip install llmops-toolkit
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=py,fastapi,redis,postgres,docker,prometheus,grafana,githubactions,git,linux&theme=dark" alt="Python, FastAPI, Redis, PostgreSQL, Docker, Prometheus, Grafana, GitHub Actions, Git, Linux" />
-</p>
+**Load testing results**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Celery-1a1b27?style=for-the-badge&logo=celery&logoColor=7aa2f7" alt="Celery" />
-  <img src="https://img.shields.io/badge/LangGraph-1a1b27?style=for-the-badge&logo=langchain&logoColor=7aa2f7" alt="LangGraph" />
-  <img src="https://img.shields.io/badge/Agno-1a1b27?style=for-the-badge&logoColor=7aa2f7" alt="Agno" />
-  <img src="https://img.shields.io/badge/Groq-1a1b27?style=for-the-badge&logoColor=7aa2f7" alt="Groq" />
-  <img src="https://img.shields.io/badge/Ollama-1a1b27?style=for-the-badge&logo=ollama&logoColor=7aa2f7" alt="Ollama" />
-  <br/>
-  <img src="https://img.shields.io/badge/Deepgram-1a1b27?style=for-the-badge&logoColor=7aa2f7" alt="Deepgram" />
-  <img src="https://img.shields.io/badge/Cartesia-1a1b27?style=for-the-badge&logoColor=7aa2f7" alt="Cartesia" />
-  <img src="https://img.shields.io/badge/Twilio-1a1b27?style=for-the-badge&logo=twilio&logoColor=7aa2f7" alt="Twilio" />
-  <img src="https://img.shields.io/badge/Playwright-1a1b27?style=for-the-badge&logo=playwright&logoColor=7aa2f7" alt="Playwright" />
-</p>
+| Metric | Result |
+|---|---:|
+| Throughput | 4,000 events/sec |
+| P95 ingestion latency | 45 ms |
+| Refused batches | 0 |
+| Test duration | 60 seconds |
+| Hardware | 4 vCPU, 16 GB RAM |
 
-<br/>
+[Live Demo](https://aditya2oo4.github.io/llmops-toolkit/) · [PyPI](https://pypi.org/project/llmops-toolkit/) · [Benchmark Results](https://github.com/Aditya2OO4/llmops-toolkit/blob/main/docs/load-test.md)
 
-## Projects
+### [LLM Quantization Benchmark](https://github.com/Aditya2OO4/llm-quantization-benchmark)
 
-| Project | What it does | Stack |
-| :-- | :-- | :-- |
-| **Real-time Voice AI Agent** | Retell-style phone agent with low-latency streaming and barge-in handling | FastAPI, Twilio, Deepgram, Groq, Cartesia |
-| **Resume Analyzer (ATS)** | Production resume scoring for recruiters, with parallel processing and subscription tiers | Celery, Redis, PostgreSQL, LLMs |
-| **Job-Hunter Pipeline** | Automated job search: multi-source scraping, skill-based scoring, LLM resume tailoring | Celery, Redis, Playwright, LLMs |
-| **[llmops-toolkit](https://github.com/Aditya2OO4/llmops-toolkit)** | Observability and evals for LLM apps: metrics, logs, traces, cost and latency | FastAPI, Prometheus, Docker |
+I implemented an INT4 and INT8 quantizer from scratch in NumPy to understand what happens under the hood when we compress language models.
 
-<br/>
+One interesting finding was that reducing weight reconstruction error didn't necessarily improve model quality.
 
-## GitHub stats
+- Benchmarked TinyLlama 1.1B across seven GGUF quantization levels
+- Implemented block-wise quantization and activation-aware calibration
+- Evaluated perplexity, memory consumption and inference speed
+- Investigated continuous batching and concurrent inference
+- Built reproducible experiments with 122 tests
 
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=Aditya2OO4&theme=tokyonight&hide_border=true&border_radius=10&count_private=true&timezone=Asia%2FKolkata&v=2" alt="Contribution streak" />
-</p>
+| Custom INT4 experiment | Perplexity increase vs FP16 |
+|---|---:|
+| Basic symmetric quantization | +5.15% |
+| Signed anchoring | +3.50% |
+| Per-block scale search | +3.76% |
+| Activation-aware weighting | +2.57% |
 
+[Source Code](https://github.com/Aditya2OO4/llm-quantization-benchmark) · [Experiments & Findings](https://github.com/Aditya2OO4/llm-quantization-benchmark#experiment-1b-making-my-int4-better-one-idea-at-a-time)
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=100&color=0:7aa2f7,100:1a1b27&section=footer" alt="" />
+---
+
+## Open Source Contributions
+
+### FastAPI
+
+Investigated an exception propagation issue in Server-Sent Events (SSE) that could prevent rollback logic from executing in yield-based dependencies.
+
+Implemented a proposed fix with regression tests covering synchronous and asynchronous endpoints, exception chaining and nested exception groups.
+
+[Discussion #16966](https://github.com/fastapi/fastapi/discussions/16966) · [Proposed Fix](https://github.com/Aditya2OO4/fastapi/commit/0883408cd46134248e5a0d0b53add28b1d11c522) · [Regression Tests](https://github.com/Aditya2OO4/fastapi/blob/0883408cd46134248e5a0d0b53add28b1d11c522/tests/test_sse_dependency_errors.py)
+
+### SQLAlchemy
+
+Investigated how connection-level `stream_results` and `yield_per` execution options affect PostgreSQL write operations.
+
+Reproduced the behaviour across two PostgreSQL drivers, discussed it with the maintainers and submitted a documentation improvement.
+
+[Discussion #13878](https://github.com/sqlalchemy/sqlalchemy/discussions/13878) · [Pull Request #13879](https://github.com/sqlalchemy/sqlalchemy/pull/13879)
+
+---
+
+## Other Projects
+
+| Project | Description |
+|---|---|
+| [Novessa Pitchside](https://github.com/vishit18/Novessa-Pitchside) | Multi-agent football commentary and analysis built for the Microsoft × Premier League hackathon |
+| [Football Possession Modelling](https://github.com/Aditya2OO4/Novessa-MTH27) | Frame-level possession classification using LightGBM and Hidden Markov Models |
+| [Multi-Agent Research Assistant](https://github.com/Aditya2OO4/multi-agent-research) | Four-agent research workflow with planning, research, verification and report generation |
+| [AI Document Assistant](https://github.com/Aditya2OO4/ai-document-assistant-rag) | Retrieval-augmented document question answering |
+
+---
+
+## Experience
+
+**AI/ML Intern — Encegen AI Labs**  
+April 2026 – November 2026
+
+- Reduced time to first audio in a real-time voice AI pipeline to under one second.
+- Debugged concurrency issues affecting caller interruptions.
+- Rebuilt skill matching and parallelized resume scoring using Celery and Redis.
+- Developed document extraction pipelines for handwritten and typed Marathi documents.
+- Built FastAPI backend services with authentication and role-based access control.
+
+---
+
+## Tech Stack
+
+**Languages**  
+Python · SQL
+
+**Backend & Infrastructure**  
+FastAPI · Flask · PostgreSQL · SQLAlchemy · Redis · Celery · Docker · WebSockets
+
+**AI & Machine Learning**  
+PyTorch · NumPy · Scikit-learn · Hugging Face · llama.cpp · RAG · LangGraph
+
+**Observability & Tooling**  
+OpenTelemetry · Prometheus · Grafana · GitHub Actions · pytest
+
+**Voice AI**  
+Deepgram · Cartesia · Twilio · Groq
+
+---
+
+## Education
+
+**B.E. in Computer Engineering**  
+Zeal College of Engineering and Research, Pune  
+2022 – 2026
+
+---
+
+## Currently exploring
+
+- LLM evaluation and benchmarking
+- Model quantization and inference optimization
+- AI observability and infrastructure
+- Real-time conversational AI
+
+---
+
+[LinkedIn](https://www.linkedin.com/in/aditya-nalla-393709256/) · [Email](mailto:naditya1412@gmail.com) · [PyPI](https://pypi.org/project/llmops-toolkit/)
